@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT PAPIH RASYA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Definisi Warna Neon Ungu */
+        :root {
+            --neon-purple-main: #ce00ff;
+            --neon-purple-secondary: #e600ff;
+            --dark-background: #111111;
+            --dark-card: #1e1e1e;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-background); 
+            background-image: radial-gradient(circle at center, rgba(10, 0, 30, 0.7) 0%, rgba(0, 0, 0, 0.95) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* CONTAINER UTAMA */
+        .main-container {
+            background: var(--dark-card);
+            border-radius: 25px; 
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 0 30px rgba(206, 0, 255, 0.4), 0 0 10px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--neon-purple-main);
+            position: relative; 
+            z-index: 2; 
+            transition: opacity 0.5s ease-in; 
+        }
+
+        /* --- STYLING BARU UNTUK GATE SCREEN --- */
+        #gate-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(17, 17, 17, 0.95); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100; 
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #gate-box {
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--neon-purple-secondary);
+            box-shadow: 0 0 25px rgba(230, 0, 255, 0.7);
+            max-width: 90%;
+            animation: pulseGate 1.5s infinite alternate;
+        }
+
+        @keyframes pulseGate {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(230, 0, 255, 0.5); }
+            100% { transform: scale(1.03); box-shadow: 0 0 30px rgba(230, 0, 255, 1); }
+        }
+
+        /* --- STYLE BARU UNTUK FOTO PROFIL DI GATE (lebih HD & Neon) --- */
+        .profile-pic-container {
+            margin-bottom: 25px; /* Sedikit lebih jauh dari teks */
+            display: inline-block; 
+            position: relative;
+            /* Efek bayangan neon di luar container untuk kesan lebih kuat */
+            box-shadow: 
+                0 0 10px var(--neon-purple-secondary),
+                0 0 20px var(--neon-purple-main),
+                0 0 30px var(--neon-purple-secondary); 
+            border-radius: 50%; /* Pastikan bayangan mengikuti bentuk lingkaran */
+        }
+
+        .profile-pic {
+            width: 120px; /* Ukuran lebih besar untuk kesan HD */
+            height: 120px;
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 5px solid var(--neon-purple-main); /* Border lebih tebal */
+            /* Kualitas gambar HD di sini tergantung gambar aslinya.
+               Kita bisa tambahkan filter untuk ketajaman visual, 
+               tapi bisa membuat gambar terlihat 'keras' jika berlebihan.
+               Untuk saat ini, fokus ke border dan ukuran. */
+        }
+        /* --- AKHIR STYLE FOTO PROFIL --- */
+
+        #enter-button {
+            padding: 15px 30px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: var(--neon-purple-secondary);
+            color: var(--dark-background);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px var(--neon-purple-secondary);
+        }
+
+        #enter-button:hover {
+            transform: scale(1.05);
+            background: #ff00ff;
+        }
+        /* --- AKHIR STYLING BARU --- */
+
+
+        /* OPSI PILIHAN UTAMA */
+        .main-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background: #2a2a2a;
+            border-radius: 15px;
+            padding: 5px;
+            border: 1px solid #333;
+        }
+        
+        .option-btn {
+            flex-grow: 1;
+            padding: 15px 10px;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            color: #aaaaaa;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+        
+        .option-btn.active {
+            background: var(--neon-purple-secondary);
+            color: var(--dark-background); 
+            box-shadow: 0 0 12px var(--neon-purple-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Konten Utama */
+        .main-content {
+            display: none;
+            animation: fadeInSmooth 0.5s ease-out;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+        
+        /* Efek Teks Neon */
+        .neon-text {
+            color: #fff; 
+            text-shadow: 
+                0 0 5px var(--neon-purple-main),
+                0 0 10px var(--neon-purple-main),
+                0 0 20px var(--neon-purple-main);
+        }
+
+        .payment-title {
+            text-align: center;
+            color: var(--neon-purple-secondary);
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px var(--neon-purple-secondary), 0 0 15px var(--neon-purple-secondary);
+        }
+        .payment-title-long { 
+            font-size: 1.8rem; 
+        }
+
+        /* --- GAYA LAINNYA (Dibiarkan tetap) --- */
+        .account-info { display: flex; justify-content: space-between; align-items: center; padding: 15px; margin-bottom: 15px; background: #2a2a2a; border-radius: 12px; border: 1px solid var(--neon-purple-main); box-shadow: 0 0 10px rgba(206, 0, 255, 0.3); }
+        .number-details { display: flex; flex-direction: column; }
+        .label { font-size: 0.85rem; color: #ccc; }
+        .number { font-size: 1.2rem; font-weight: 700; color: #fff; text-shadow: 0 0 5px var(--neon-purple-secondary); margin-top: 2px; }
+        .account-name { font-size: 0.75rem; color: #777; margin-top: 5px; }
+        .copy-btn { padding: 8px 15px; background: #3a3a3a; color: var(--neon-purple-secondary); border: 1px solid var(--neon-purple-secondary); border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; box-shadow: 0 0 5px rgba(206, 0, 255, 0.5); }
+        .copy-btn:hover { background: var(--neon-purple-secondary); color: var(--dark-background); box-shadow: 0 0 10px var(--neon-purple-secondary); transform: scale(1.05); }
+        .copy-button { width: 100%; padding: 12px; margin-top: 10px; background: #444444; color: var(--neon-purple-secondary); border: 2px solid var(--neon-purple-secondary); border-radius: 10px; cursor: pointer; font-weight: 700; transition: all 0.3s; box-shadow: 0 0 10px rgba(206, 0, 255, 0.5); }
+        .copy-button:hover { background: var(--neon-purple-secondary); color: var(--dark-background); box-shadow: 0 0 15px var(--neon-purple-secondary); transform: translateY(-1px); }
+        .whatsapp-button { width: 100%; padding: 18px; margin: 15px 0; background: #25D366; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 1.1rem; font-weight: 700; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); transition: all 0.3s; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+        .whatsapp-icon { margin-right: 10px; font-size: 1.3em; }
+        .qris-box { text-align: center; margin: 20px auto 30px; padding: 25px; background: #2a2a2a; border: 2px solid var(--neon-purple-main); border-radius: 15px; box-shadow: 0 0 15px rgba(206, 0, 255, 0.5); transition: box-shadow 0.3s; }
+        .qris-image { width: 100%; max-width: 280px; height: auto; border-radius: 8px; box-shadow: 0 0 10px var(--neon-purple-main); transition: transform 0.4s ease-out; }
+        .qris-hint { margin-top: 15px; font-size: 0.9rem; color: #888; font-style: italic; }
+        .tab-menu { display: flex; justify-content: space-around; margin-bottom: 30px; background: #2a2a2a; border-radius: 15px; padding: 5px; border: 1px solid #333; }
+        .tab-btn { flex-grow: 1; padding: 12px 10px; border: none; border-radius: 12px; background: transparent; color: #aaaaaa; font-weight: 600; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .tab-btn.active { background: var(--neon-purple-main); color: var(--dark-background); box-shadow: 0 0 10px var(--neon-purple-main); transform: scale(1.05); }
+        .tab-content { display: none; padding: 15px 0; animation: fadeInSmooth 0.6s ease-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeInSmooth { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .method-title { color: var(--neon-purple-secondary); font-size: 1.6rem; margin-bottom: 10px; border-bottom: 2px solid var(--neon-purple-secondary); padding-bottom: 5px; text-shadow: 0 0 5px var(--neon-purple-secondary); }
+        .description { color: #ccc; margin-bottom: 20px; }
+        .warning { color: #ff3366; font-size: 0.9rem; margin-top: -10px; margin-bottom: 20px; font-weight: 600; text-shadow: 0 0 3px #ff3366; }
+        .footer-note { text-align: center; margin-top: 30px; padding-top: 15px; border-top: 1px dashed #333; color: #555; font-size: 0.8rem; }
+
+        /* --- STYLE HUJAN (Raindrop) --- */
+        #rain-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+        .raindrop {
+            position: absolute;
+            width: var(--width);
+            height: var(--height);
+            background: #aaaaff; 
+            opacity: var(--opacity);
+            pointer-events: none;
+            animation-name: rain;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            transform: translateY(-10px);
+            filter: blur(0.5px); 
+        }
+        
+        @keyframes rain {
+            0% { transform: translate(0, -50vh); opacity: 0; }
+            100% { transform: translate(var(--x-shift), 100vh); opacity: var(--opacity); }
+        }
+
+        /* NOTIFIKASI COPY */
+        #copy-notification { 
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); 
+            background: #2a2a2a; color: #ffffff; padding: 15px 30px; border-radius: 8px; 
+            font-weight: 600; font-size: 1.0rem; 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4), 0 0 10px var(--neon-purple-secondary); 
+            z-index: 1000; opacity: 0; visibility: hidden; 
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out; 
+        }
+        
+        #copy-notification.show { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body>
+
+    <div id="rain-canvas"></div> 
+    
+    <div id="gate-screen">
+        <div id="gate-box">
+            <div class="profile-pic-container">
+                <img src="https://c.termai.cc/i24/GkBkqMc.jpg" alt="Logo Toko Papih Rasya" class="profile-pic">
+            </div>
+            
+            <h2 class="neon-text" style="font-size: 1.8rem; margin-bottom: 10px;">Masuk untuk Pembayaran</h2>
+            <p style="color: #ccc;">Tekan tombol di bawah untuk melihat detail transaksi dan grup.</p>
+            <button id="enter-button">
+                <i class="fas fa-lock-open" style="margin-right: 8px;"></i> Buka Detail
+            </button>
+        </div>
+    </div>
+    
+    <div id="copy-notification">anda telah sukses menyalin</div>
+
+    <div class="main-container" id="main-content-container" style="opacity: 0;"> <h1 class="payment-title neon-text payment-title-long">PAYMENT PAPIH RASYA</h1>
+        
+        <div class="main-options">
+            <button class="option-btn active" data-content="payment" id="payment-btn">
+                💳 Opsi 1: Pembayaran
+            </button>
+            <button class="option-btn" data-content="social" id="social-btn">
+                💬 Opsi 2: Info Grup WA
+            </button>
+        </div>
+
+        <div id="main-payment" class="main-content active">
+            
+            <div class="tab-menu">
+                <button class="tab-btn active" data-tab="qris">QRIS</button>
+                <button class="tab-btn" data-tab="dana">DANA</button>
+                <button class="tab-btn" data-tab="gopay">GoPay</button>
+                <button class="tab-btn" data-tab="ovo">OVO</button>
+            </div>
+
+            <div class="tab-content active" id="qris">
+                <h2 class="method-title">Bayar via QRIS Universal</h2>
+                <p class="description">Scan QR Code di bawah menggunakan aplikasi pembayaran apa saja.</p>
+                <div class="qris-box">
+                    <img src="https://c.termai.cc/i67/3URP.jpg" alt="QRIS Code" class="qris-image">
+                    <p class="qris-hint">Pastikan Anda memasukkan jumlah yang benar saat memindai.</p>
+                </div>
+                <button class="copy-button" id="copy-qris-btn">Salin Tautan QRIS</button> 
+            </div>
+
+            <div class="tab-content" id="dana">
+                <h2 class="method-title">Bayar via DANA</h2>
+                <p class="description">Transfer ke nomor DANA: **083133092108**</p>
+                <div class="account-info">
+                    <div class="number-details">
+                        <span class="label">Nomor DANA:</span>
+                        <span id="dana-number" class="number">083133092108</span>
+                        <span class="account-name">Inisial Akun: U** UNA***</span>
+                    </div>
+                    <button class="copy-btn" data-target="dana-number">Salin</button>
+                </div>
+                <p class="warning">⚠️ Pastikan nama penerima cocok saat transfer.</p>
+            </div>
+
+            <div class="tab-content" id="gopay">
+                <h2 class="method-title">Bayar via GoPay</h2>
+                <p class="description">Transfer ke nomor GoPay: **083101950613**</p>
+                <div class="account-info">
+                    <div class="number-details">
+                        <span class="label">Nomor GoPay:</span>
+                        <span id="gopay-number" class="number">083101950613</span>
+                        <span class="account-name">Nama Akun: Rasya</span>
+                    </div>
+                    <button class="copy-btn" data-target="gopay-number">Salin</button>
+                </div>
+                <p class="warning">⚠️ Periksa kembali nomor GoPay sebelum melakukan pembayaran.</p>
+            </div>
+
+            <div class="tab-content" id="ovo">
+                <h2 class="method-title">Bayar via OVO</h2>
+                <p class="description">Transfer ke nomor OVO: **083101950613**</p>
+                <div class="account-info">
+                    <div class="number-details">
+                        <span class="label">Nomor OVO:</span>
+                        <span id="ovo-number" class="number">083101950613</span>
+                        <span class="account-name">Nama Akun: Rasya</span>
+                    </div>
+                    <button class="copy-btn" data-target="ovo-number">Salin</button>
+                </div>
+                <p class="warning">⚠️ Kesalahan transfer bukan tanggung jawab kami.</p>
+            </div>
+
+            <p class="footer-note">Pembayaran Anda aman & terverifikasi. Terima kasih!</p>
+
+        </div>
+
+        <div id="main-social" class="main-content">
+            <h2 class="method-title">Gb Papih Rasya</h2>
+            <p class="description">Gabung ke group papih rasya yang pasti **aman dan beridentitas**!!</p>
+            
+            <a href="https://chat.whatsapp.com/EDKAEburJ5737bdsoI8P7a?mode=ems_copy_t" target="_blank" class="whatsapp-button">
+                <i class="fab fa-whatsapp whatsapp-icon"></i> GABUNG GRUP WHATSAPP
+            </a>
+
+            <h2 class="method-title" style="margin-top: 30px;">Ch Papih Rasya (Info Resmi)</h2>
+            <p class="description">Ikuti channel resmi untuk notifikasi dan pengumuman penting dari Papih Rasya.</p>
+
+            <a href="https://whatsapp.com/channel/0029VatrGPd3bbV0xGGn3X0z" target="_blank" class="whatsapp-button" style="background: #008069; box-shadow: 0 4px 15px rgba(0, 128, 105, 0.4);">
+                <i class="fab fa-whatsapp whatsapp-icon"></i> IKUTI CHANNEL WHATSAPP
+            </a>
+
+            <p class="footer-note" style="margin-top: 40px;">Kami tunggu kehadiran Anda di komunitas!</p>
+        </div>
+
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainContentContainer = document.getElementById('main-content-container');
+            const gateScreen = document.getElementById('gate-screen');
+            const enterButton = document.getElementById('enter-button');
+            
+            const mainOptionButtons = document.querySelectorAll('.option-btn');
+            const mainContents = document.querySelectorAll('.main-content');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // --- FUNGSI GATE (Masuk) ---
+            enterButton.addEventListener('click', () => {
+                // 1. Sembunyikan Gate Screen
+                gateScreen.style.opacity = '0';
+                setTimeout(() => {
+                    gateScreen.style.display = 'none';
+                }, 500); 
+
+                // 2. Tampilkan Konten Utama
+                mainContentContainer.style.opacity = '1';
+                
+                // 3. Panggil ulang dan aktifkan event listeners tombol utama
+                activateMainOptionHandlers();
+                activateTabHandlers();
+            });
+
+            // --- Fungsi Aktivasi Handlers Utama ---
+            function activateMainOptionHandlers() {
+                mainOptionButtons.forEach(button => {
+                    button.onclick = () => { 
+                        mainOptionButtons.forEach(btn => btn.classList.remove('active'));
+                        mainContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        const targetId = `main-${button.getAttribute('data-content')}`;
+                        document.getElementById(targetId).classList.add('active');
+                        document.querySelector('.main-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    };
+                });
+            }
+
+            // --- Fungsi Aktivasi Tab Handlers ---
+            function activateTabHandlers() {
+                tabButtons.forEach(button => {
+                    button.onclick = () => {
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        tabContents.forEach(content => content.classList.remove('active'));
+                        button.classList.add('active');
+                        const targetId = button.getAttribute('data-tab');
+                        document.getElementById(targetId).classList.add('active');
+                    };
+                });
+            }
+
+
+            // --- FUNGSI SALIN TEKS & NOTIFIKASI ---
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            const qrisCopyButton = document.getElementById('copy-qris-btn'); 
+            const notification = document.getElementById('copy-notification');
+            const qrisLinkToCopy = 'https://c.termai.cc/i67/3URP.jpg'; 
+            const NOTIFICATION_TIME = 1500; 
+            
+            function showNotification() {
+                notification.classList.add('show'); 
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, NOTIFICATION_TIME);
+            }
+
+            // Handler Salin Kecil
+            copyButtons.forEach(button => {
+                button.addEventListener('click', async () => {
+                    const targetId = button.getAttribute('data-target');
+                    const targetElement = document.getElementById(targetId);
+                    const textToCopy = targetElement.textContent.trim();
+                    try {
+                        await navigator.clipboard.writeText(textToCopy);
+                        showNotification(); 
+                    } catch (err) {
+                        console.error('Gagal menyalin:', err);
+                        alert(`Gagal menyalin. Salin manual: ${textToCopy}`);
+                    }
+                });
+            });
+
+            // Handler Salin QRIS
+            if (qrisCopyButton) {
+                qrisCopyButton.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(qrisLinkToCopy);
+                        showNotification(); 
+                    } catch (err) {
+                        console.error('Gagal menyalin link QRIS:', err);
+                        alert(`Gagal menyalin. Salin manual: ${qrisLinkToCopy}`);
+                    }
+                });
+            }
+
+            // =======================================================
+            // --- Efek HUJAN (Raindrop) ---
+            // =======================================================
+            const numberOfRaindrops = 80; 
+            const rainContainer = document.getElementById('rain-canvas'); 
+
+            for (let i = 0; i < numberOfRaindrops; i++) { 
+                const drop = document.createElement('div');
+                drop.classList.add('raindrop');
+                
+                const width = Math.random() * 2 + 1; 
+                const height = Math.random() * 25 + 15; 
+                drop.style.setProperty('--width', `${width}px`);
+                drop.style.setProperty('--height', `${height}px`);
+
+                drop.style.left = `${Math.random() * 100}%`;
+                
+                const animationDuration = Math.random() * 1.5 + 0.5; 
+                drop.style.animationDuration = `${animationDuration}s`;
+
+                const animationDelay = Math.random() * 2; 
+                drop.style.animationDelay = `${animationDelay}s`;
+                
+                const opacity = Math.random() * 0.4 + 0.4;
+                drop.style.setProperty('--opacity', `${opacity}`);
+                
+                const xShift = Math.random() * 100 - 50;
+                drop.style.setProperty('--x-shift', `${xShift}px`);
+
+                rainContainer.appendChild(drop);
+            }
+        });
+    </script>
+</body>
+</html>
